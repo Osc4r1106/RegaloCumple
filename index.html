@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feliz cumpleaños</title>
+
+  <!-- Tipografías de Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Colores */
+    :root {
+      --amber: #ffb347;  /* llamas y lazo */
+      --wood:  #6b3f24;  /* madera clara */
+      --wood2: #4a2915;  /* madera oscura */
+      --cream: #ffffff;  /* nata */
+      --berry: #e8557a;  /* tarta y título */
+      --teal:  #2bb3a6;  /* caja del regalo */
+    }
+
+    /* Base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;           /* sin scroll */
+      background: #000;
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Cada pantalla ocupa todo el espacio */
+    .scene {
+      position: fixed;
+      inset: 0;
+    }
+
+
+    /* Escena 2 */
+
+    /* Pared del fondo */
+    #table {
+      background: radial-gradient(ellipse at 50% 30%, #3a2418 0, #1c110b 70%);
+    }
+
+    /* Tablero de la mesa */
+    .surface {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 42%;
+      background: linear-gradient(#7a4a2c, var(--wood2));
+      border-top: 6px solid #8c5a38;
+    }
+
+    /* Rayas de la madera */
+    .surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent 0 120px, rgba(0, 0, 0, .18) 120px 122px);
+    }
+
+    /* Caja que contiene la tarta y el regalo */
+    .stage {
+      position: absolute;
+      left: 50%;
+      bottom: 30%;
+      width: min(92vw, 560px);
+      height: min(62vh, 420px);
+      transform: translateX(-50%);
+    }
+
+
+    /* ---------- TARTA ---------- */
+
+    /* Posición de la tarta (el -14% la mueve a la izquierda) */
+    .cake {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 62%;
+      transform: translateX(-50%) translateX(-14%);
+    }
+
+    /* Forma común de los dos pisos */
+    .tier {
+      position: relative;
+      margin: 0 auto;
+      border-radius: 10px 10px 6px 6px;
+    }
+
+    /* Piso de abajo */
+    .t1 {
+      width: 100%;
+      height: 70px;
+      background: var(--berry);
+    }
+
+    /* Piso de arriba */
+    .t2 {
+      width: 76%;
+      height: 62px;
+      background: var(--cream);
+    }
+
+    /* Nata que chorrea por encima de cada piso */
+    .t1::before,
+    .t2::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 20px;
+      border-radius: 10px 10px 50% 50% / 10px 10px 100% 100%;
+      background: var(--cream);
+    }
+
+    .t1::before {
+      background: #fff;           /* la nata de abajo es blanca */
+    }
+
+    /* Plato */
+    .plate {
+      width: 118%;
+      height: 12px;
+      margin: 0 0 0 -9%;
+      border-radius: 50%;
+      background: #e8e2da;
+      box-shadow: 0 8px 14px rgba(0, 0, 0, .45);
+    }
+
+    /* Fila de velas de la tarta */
+    .cake .candles {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: -4px;
+    }
+
+
+    /* ---------- REGALO ---------- */
+
+    /* Tamaño y posición del regalo */
+    .gift {
+      position: absolute;
+      right: 2%;
+      bottom: 0;
+      width: 30%;
+      aspect-ratio: 1;
+    }
+
+    /* Caja */
+    .box {
+      position: absolute;
+      inset: 22% 0 0;
+      background: var(--teal);
+      border-radius: 6px;
+      box-shadow: 0 10px 16px rgba(0, 0, 0, .4);
+    }
+
+    /* Tapa */
+    .lid {
+      position: absolute;
+      left: -5%;
+      right: -5%;
+      top: 10%;
+      height: 20%;
+      background: #35c7b9;
+      border-radius: 6px;
+    }
+
+    /* Cinta vertical */
+    .ribbon-v {
+      position: absolute;
+      left: 44%;
+      width: 12%;
+      top: 10%;
+      bottom: 0;
+      background: var(--amber);
+    }
+
+    /* Lazo */
+    .bow {
+      position: absolute;
+      left: 50%;
+      top: -2%;
+      width: 44%;
+      height: 22%;
+      transform: translateX(-50%);
+      border: 6px solid var(--amber);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    }
+
+
+    /* ---------- NOTA (el papelito que se pulsa) ---------- */
+    .note {
+      position: absolute;
+      left: -26%;
+      bottom: -6%;
+      width: 48%;
+      aspect-ratio: 1;
+      padding: 8px;
+      border: 0;
+      background: #fff8c9;
+      color: #4a3a12;
+      font: 700 clamp(15px, 3.8vw, 22px) / 1.1 'Caveat', cursive;
+      display: grid;
+      place-items: center;
+      transform: rotate(-8deg);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, .45);
+      cursor: pointer;
+      transition: transform .2s;
+    }
+
+    /* Se endereza al pasar el ratón */
+    .note:hover {
+      transform: rotate(-3deg) scale(1.06);
+    }
+
+    .note:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+
+    /* ---------- VELAS Y LLAMAS ---------- */
+    .candle {
+      position: relative;
+      width: 12px;
+      background: linear-gradient(90deg, #f3e6d0, #fff, #e6d6bc);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .flame {
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      width: 12px;
+      height: 24px;
+      margin-left: -6px;
+      transform-origin: 50% 100%;
+      background: radial-gradient(ellipse at 50% 70%, #fff6c4 0, var(--amber) 55%, rgba(255, 120, 0, 0) 75%);
+      border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+      filter: drop-shadow(0 0 10px var(--amber));
+      animation: flick .35s infinite alternate ease-in-out;
+    }
+
+    /* Llama apagada */
+    .flame.out {
+      animation: none;
+      opacity: 0;
+      transition: opacity .35s;
+    }
+
+    /* Parpadeo de la llama */
+    @keyframes flick {
+      from { transform: scale(1, 1) rotate(-3deg); }
+      to   { transform: scale(.9, 1.12) rotate(3deg); }
+    }
+
+
+    /* Escena 1 */
+    #dark {
+      width: 100%;
+      border: 0;
+      background: #000;
+      cursor: pointer;
+      z-index: 5;                         /* por encima de la mesa */
+      transition: opacity 1.6s ease;
+    }
+
+    /* Al terminar, el negro se desvanece */
+    #dark.gone {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+
+    /* ---------- CORTINAS ---------- */
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(44px, 12vw, 130px);
+      pointer-events: none;
+      /* Pliegues granates (los 4 códigos # son los tonos) */
+      background: repeating-linear-gradient(90deg, #3d0810 0, #7d1627 12px, #4f0b16 24px, #260509 32px);
+      transition: transform 1.4s cubic-bezier(.6, 0, .3, 1);
+    }
+
+    /* Sombra arriba y abajo */
+    .curtain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(0, 0, 0, .55), transparent 25%, transparent 60%, rgba(0, 0, 0, .6));
+    }
+
+    .curtain.l {
+      left: 0;
+      box-shadow: 10px 0 30px rgba(0, 0, 0, .9);
+    }
+
+    .curtain.r {
+      right: 0;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, .9);
+    }
+
+    /* Al abrir: cada cortina se va hacia su lado */
+    #dark.open .curtain.l { transform: translateX(-105%); }
+    #dark.open .curtain.r { transform: translateX(105%); }
+
+
+    /* ---------- CENEFA (tira de arriba con borde dorado) ---------- */
+    .pelmet {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: clamp(28px, 6vh, 56px);
+      pointer-events: none;
+      background: repeating-linear-gradient(90deg, #3d0810 0, #7d1627 12px, #4f0b16 24px, #260509 32px);
+      border-bottom: 3px solid #b8892f;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .9);
+      transition: transform 1.4s ease;
+    }
+
+    /* Al abrir: sube y desaparece */
+    #dark.open .pelmet {
+      transform: translateY(-110%);
+    }
+
+
+    /* ---------- TEXTO "Toca para abrir las cortinas" ---------- */
+    .hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      padding: 0 16px;
+      transform: translateY(-50%);
+      text-align: center;
+      color: #a98c66;
+      font-size: clamp(16px, 4vw, 22px);
+    }
+
+
+    /* ---------- VELAS EXTRA DE LA PANTALLA NEGRA (opcional) ---------- */
+    #dark .candle {
+      position: absolute;
+    }
+
+    /* Resplandor de esas velas */
+    .glow {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      margin: -170px 0 0 -130px;
+      background: radial-gradient(circle, rgba(255, 170, 60, .16), transparent 65%);
+      pointer-events: none;
+    }
+
+
+    /* Mensaje */
+
+    /* Fondo oscuro detrás del papel */
+    #msg {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, .72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+
+    #msg.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* El papel: empieza pequeño y girado */
+    .paper {
+      width: min(88vw, 460px);
+      max-height: 86vh;
+      overflow: auto;
+      padding: clamp(24px, 6vw, 44px);
+      background: #fff8c9;
+      color: #3c2e0c;
+      border-radius: 4px;
+      text-align: center;
+      box-shadow: 0 20px 60px #000;
+      transform: rotate(-8deg) scale(.2);
+      transition: transform .6s cubic-bezier(.2, 1.2, .3, 1);
+    }
+
+    /* Al abrir: crece y se endereza */
+    #msg.open .paper {
+      transform: rotate(-1.5deg) scale(1);
+    }
+
+    /* Título */
+    .paper h2 {
+      margin-bottom: 16px;
+      font-size: clamp(28px, 8vw, 44px);
+      line-height: 1.1;
+      color: var(--berry);
+    }
+
+    /* Texto del mensaje */
+    .paper p {
+      font: 500 clamp(22px, 5.4vw, 28px) / 1.3 'Caveat', cursive;
+    }
+
+    /* Firma */
+    .paper .sign {
+      margin-top: 18px;
+      font-weight: 700;
+    }
+
+    /* Botón Cerrar */
+    .close {
+      margin-top: 22px;
+      padding: 8px 18px;
+      border: 2px solid #3c2e0c;
+      border-radius: 99px;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .close:focus-visible {
+      outline: 3px solid var(--berry);
+    }
+
+
+    /* ---------- NAVIDAD (luces y nieve) ---------- */
+
+    /* Nieve: queda detrás de la mesa */
+    .snow {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flake {
+      position: absolute;
+      top: -10px;
+      border-radius: 50%;
+      background: #fff;
+      animation: snowfall linear infinite;
+    }
+
+    @keyframes snowfall {
+      from { transform: translate(0, -10px); }
+      50%  { transform: translate(24px, 50vh); }
+      to   { transform: translate(-8px, 105vh); }
+    }
+
+    /* Guirnalda de luces */
+    .lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .bulb {
+      filter: drop-shadow(0 0 5px rgba(255, 220, 150, .9));
+      animation: twinkle 2s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: .35; }
+    }
+
+
+    /* Botón para silenciar la música */
+    #mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.45);color:#fff;font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+    #mute.show{opacity:1;pointer-events:auto}
+    #mute.off{opacity:.55;text-decoration:line-through}
+
+    /* Confeti */
+    .conf {
+      position: fixed;
+      top: -20px;
+      width: 9px;
+      height: 14px;
+      z-index: 11;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+
+
+    /* Accesibilidad */
+    @media (prefers-reduced-motion: reduce) {
+      .flame  { animation: none; }
+      .conf   { display: none; }
+      .snow   { display: none; }
+      .bulb   { animation: none; }
+      .paper,
+      #dark,
+      .curtain,
+      .pelmet { transition: none; }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- Escena 2 -->
+  <main class="scene" id="table" aria-label="Mesa con tarta y regalo">
+
+    <!-- Tablero de la mesa -->
+    <div class="surface"></div>
+
+    <div class="stage">
+
+      <!-- Tarta (las velas se crean en el script) -->
+      <div class="cake">
+        <div class="candles" id="cakeCandles"></div>
+        <div class="tier t2"></div>
+        <div class="tier t1"></div>
+        <div class="plate"></div>
+      </div>
+
+      <!-- Regalo con la nota -->
+      <div class="gift">
+        <div class="box"></div>
+        <div class="lid"></div>
+        <div class="ribbon-v"></div>
+        <div class="bow"></div>
+
+        <!-- Texto del papelito: cámbialo aquí -->
+        <button class="note" id="note" aria-label="Abrir la nota">Ábreme</button>
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- Escena 1 -->
+  <button class="scene" id="dark" aria-label="Abrir las cortinas"></button>
+
+  <!-- Botón de música (aparece al abrir las cortinas) -->
+  <button id="mute" aria-label="Silenciar música">♪</button>
+
+
+  <!-- Mensaje ampliado -->
+  <div id="msg" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="paper">
+      <h2 id="mt"></h2>
+      <p id="mb"></p>
+      <p class="sign" id="ms"></p>
+      <button class="close" id="close">Cerrar</button>
+    </div>
+  </div>
+
+
+  <script>
+    // Tus textos
+    const NOMBRE  = "Feliz Cumpleaños Ikram";
+    const MENSAJE = "Disfruta mucho de tu dia y espero que te guste este mini regalo navideño, por mas años celebrando nuestros cumpleaños con todo el grupo";
+    const FIRMA   = "";   
+
+    // Atajo para buscar elementos por su id
+    const $ = id => document.getElementById(id);
+
+    const dark = $('dark');
+    const msg  = $('msg');
+
+
+    // Pantalla negra
+    const spots = [];
+
+    spots.forEach(([x, y, h], i) => {
+      const c = document.createElement('div');
+      c.className = 'candle';
+      c.style.cssText = `left:${x}%; top:${y}%; height:${h}px`;
+      c.innerHTML = `
+        <div class="glow" style="left:6px; top:0"></div>
+        <div class="flame" style="animation-delay:${-i * .07}s"></div>`;
+      dark.appendChild(c);
+    });
+
+    // Añade cortinas, cenefa y el texto de la pantalla negra
+    dark.insertAdjacentHTML('beforeend', `
+      <div class="curtain l"></div>
+      <div class="curtain r"></div>
+      <div class="pelmet"></div>
+      <p class="hint">Toca para abrir las cortinas</p>`);   // ← texto de la pantalla negra
+
+
+    // Velas de la tarta
+    const cakeCandles = $('cakeCandles');
+    const candleColors = ['#ff8fab', '#8fe3da', '#ffd166', '#c7a6ff', '#ff8fab'];
+
+    for (let i = 0; i < 5; i++) {                    // ← cambia el 5 para más o menos velas
+      const c = document.createElement('div');
+      c.className = 'candle';
+      c.style.height = (34 + (i % 2) * 8) + 'px';    // alturas alternadas
+      c.style.background = candleColors[i];          // color de cada vela
+      c.innerHTML = `<div class="flame" style="animation-delay:${-i * .09}s; transform:scale(.8)"></div>`;
+      cakeCandles.appendChild(c);
+    }
+
+
+    // Tocar la pantalla negra
+    dark.addEventListener('click', () => {
+
+      // Activa la animación de cortinas y cenefa
+      dark.classList.add('open');
+
+      // Empieza la música
+      startMusic();
+
+      // Apaga las llamas de la pantalla negra (si hubiera)
+      dark.querySelectorAll('.flame').forEach((f, i) => {
+        setTimeout(() => f.classList.add('out'), i * 70);
+      });
+
+      // Oculta el resplandor y el texto
+      dark.querySelectorAll('.glow, .hint').forEach(el => {
+        el.style.opacity = 0;
+      });
+
+      // A los 0,9 s el negro se desvanece y aparece la mesa
+      setTimeout(() => {
+        dark.classList.add('gone');
+        dark.setAttribute('aria-hidden', 'true');
+        dark.tabIndex = -1;
+        $('note').focus({ preventScroll: true });
+      }, 900);
+
+    }, { once: true });                              // solo funciona la primera vez
+
+
+    // Música
+    // Cada nota es [número de nota MIDI, duración en tiempos]
+    const MELODIA = [
+      [60,.75],[60,.25],[62,1],[60,1],[65,1],[64,2],
+      [60,.75],[60,.25],[62,1],[60,1],[67,1],[65,2],
+      [60,.75],[60,.25],[72,1],[69,1],[65,1],[64,1],[62,2],
+      [70,.75],[70,.25],[69,1],[65,1],[67,1],[65,2]
+    ];
+    const VOLUMEN = .22;        // ← volumen (0 a 1)
+    const TIEMPO  = .62;        // ← segundos por tiempo (más alto = más lenta)
+    let audio, master, musicOn = true;
+
+    // Toca una nota con sonido de caja de música
+    function nota(midi, t, dur){
+      const f = 440 * Math.pow(2, (midi - 69) / 12);
+      [[f,'sine',1],[f*2,'triangle',.3]].forEach(([fr, tipo, vol]) => {
+        const o = audio.createOscillator(), g = audio.createGain();
+        o.type = tipo;
+        o.frequency.value = fr;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(vol, t + .01);
+        g.gain.exponentialRampToValueAtTime(.001, t + Math.max(dur, .5) + .4);
+        o.connect(g); g.connect(master);
+        o.start(t); o.stop(t + dur + 1);
+      });
+    }
+
+    // Toca la melodía entera y la repite con una pausa
+    function tocarMelodia(){
+      let t = audio.currentTime + .1;
+      MELODIA.forEach(([m, b]) => { nota(m, t, b * TIEMPO); t += b * TIEMPO; });
+      setTimeout(tocarMelodia, (t - audio.currentTime + 1.5) * 1000);
+    }
+
+    // Se llama al primer toque (los navegadores solo dejan sonar tras un toque)
+    function startMusic(){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (audio || !AC) return;
+      audio = new AC();
+      master = audio.createGain();
+      master.gain.value = VOLUMEN;
+      master.connect(audio.destination);
+      tocarMelodia();
+      $('mute').classList.add('show');
+    }
+
+    // Botón ♪: silenciar / activar
+    $('mute').addEventListener('click', () => {
+      musicOn = !musicOn;
+      master.gain.setTargetAtTime(musicOn ? VOLUMEN : 0, audio.currentTime, .05);
+      $('mute').classList.toggle('off', !musicOn);
+      $('mute').setAttribute('aria-label', musicOn ? 'Silenciar música' : 'Activar música');
+    });
+
+
+    // Decoración navideña
+    const NAVIDAD = true;
+    const table = $('table');
+
+    // Guirnalda de luces colgando en la parte de arriba
+    function luces() {
+      table.querySelector('.lights')?.remove();
+
+      const ancho   = innerWidth;
+      const tramo   = 130;                                   // ← ancho de cada tramo de cable
+      const colores = ['#ffb347', '#e8557a', '#2bb3a6', '#fff1e0'];
+      let cable = '', bombillas = '', n = 0;
+
+      for (let x0 = -20; x0 < ancho + tramo; x0 += tramo) {
+        const x1 = x0 + tramo;
+        const xc = x0 + tramo / 2;
+        cable += `M${x0} 8 Q${xc} 52 ${x1} 8 `;              // cable que cuelga en curva
+
+        for (let k = 0; k < 5; k++) {                        // 5 bombillas por tramo
+          const t = .1 + k * .2;
+          const x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * xc + t * t * x1;
+          const y = (1 - t) * (1 - t) * 8  + 2 * (1 - t) * t * 52 + t * t * 8;
+          bombillas += `<circle class="bulb" cx="${x}" cy="${y + 5}" r="5" fill="${colores[n % 4]}" style="animation-delay:${-(n * .37) % 2}s"/>`;
+          n++;
+        }
+      }
+
+      table.insertAdjacentHTML('afterbegin',
+        `<svg class="lights" width="${ancho}" height="70" aria-hidden="true">
+           <path d="${cable}" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+           ${bombillas}
+         </svg>`);
+    }
+
+    // Copos de nieve cayendo despacio
+    function nieve() {
+      const caja = document.createElement('div');
+      caja.className = 'snow';
+      caja.setAttribute('aria-hidden', 'true');
+
+      for (let i = 0; i < 32; i++) {                         // ← 32 = cantidad de copos
+        const copo = document.createElement('i');
+        const tam  = 2 + Math.random() * 4;
+        copo.className = 'flake';
+        copo.style.cssText = `
+          left: ${Math.random() * 100}%;
+          width: ${tam}px;
+          height: ${tam}px;
+          opacity: ${.4 + Math.random() * .5};
+          animation-duration: ${9 + Math.random() * 8}s;
+          animation-delay: ${-Math.random() * 15}s`;
+        caja.appendChild(copo);
+      }
+      table.prepend(caja);
+    }
+
+    if (NAVIDAD) {
+      luces();
+      nieve();
+      addEventListener('resize', luces);                     // recoloca las luces si cambia el tamaño
+    }
+
+
+    // La nota
+
+    // Rellena el papel con tus textos
+    $('mt').textContent = NOMBRE;
+    $('mb').textContent = MENSAJE;
+    $('ms').textContent = FIRMA;
+
+    // Lluvia de confeti
+    function confetti() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const colors = ['#e8557a', '#ffb347', '#2bb3a6', '#fff1e0', '#c7a6ff'];
+
+      for (let i = 0; i < 60; i++) {                 // ← 60 = cantidad de piezas
+        const piece = document.createElement('i');
+        piece.className = 'conf';
+        piece.style.cssText = `
+          left: ${Math.random() * 100}vw;
+          background: ${colors[i % 5]};
+          animation-duration: ${2.5 + Math.random() * 2.5}s;
+          animation-delay: ${Math.random() * .6}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 6500);      // se borra al caer
+      }
+    }
+
+    // Pulsar la nota: abre el mensaje
+    $('note').addEventListener('click', () => {
+      msg.classList.add('open');
+      confetti();
+      $('close').focus();
+    });
+
+    // Botón Cerrar
+    $('close').addEventListener('click', () => {
+      msg.classList.remove('open');
+      $('note').focus();
+    });
+
+    // Clic fuera del papel: cierra
+    msg.addEventListener('click', e => {
+      if (e.target === msg) msg.classList.remove('open');
+    });
+
+    // Tecla Esc: cierra
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape') msg.classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>
